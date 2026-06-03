@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorius — Code With Purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="#" class="logo" onclick="showPage('home')">
+        <span class="logo-icon">⟨/⟩</span>
+        <span class="logo-text">algorius</span>
+      </a>
+      <div class="courses-dropdown">
+        <button class="nav-courses-btn" onclick="toggleDropdown()">
+          Courses <span class="arrow" id="drop-arrow">▲</span>
+        </button>
+        <div class="dropdown-menu" id="dropdown-menu">
+          <a onclick="showPage('courses')">All Courses</a>
+          <a onclick="showCourse('c')">C Programming</a>
+          <a onclick="showCourse('cpp')">C++</a>
+          <a onclick="showCourse('python')">Python</a>
+          <a onclick="showCourse('html')">HTML</a>
+          <a onclick="showCourse('js')">JavaScript</a>
+          <a onclick="showCourse('sql')">SQL</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-right" id="nav-right">
+      <a href="#" class="btn-ghost" onclick="showPage('auth')">Sign In</a>
+      <a href="#" class="btn-primary" onclick="showPage('pricing')">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== PAGE: HOME ===== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="code-rain" id="code-rain"></div>
+      <div class="hero-glow"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Your Journey to Programming Expert
+      </div>
+      <h1 class="hero-title">
+        Code With Purpose,<br />Learn With <span class="brand-accent">Algorius</span>
+      </h1>
+      <p class="hero-sub">A hands-on platform designed to turn beginners into architects</p>
+      <p class="hero-tagline">No Fluff, Just <span class="accent-green">Code</span></p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="showPage('auth')">Get Started for Free</button>
+        <button class="btn-hero-ghost" onclick="showPage('courses')">Browse Courses →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Courses</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">1K+</span><span class="stat-label">Students</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">Free</span><span class="stat-label">To Start</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Courses -->
+  <section class="featured">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// featured</span>
+        <h2 class="section-title">Featured Courses</h2>
+        <p class="section-sub">Start with the most popular paths</p>
+      </div>
+      <div class="featured-list">
+
+        <div class="featured-card" onclick="showCourse('c')">
+          <div class="fc-icon">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" />
+          </div>
+          <div class="fc-body">
+            <h3>C Programming Language</h3>
+            <p>Master the foundation of all programming. From variables and loops to pointers and data structures — build the logic that carries you everywhere.</p>
+            <div class="fc-meta">
+              <span class="fc-badge beginner">Beginner</span>
+              <span class="fc-lessons">6 modules</span>
+            </div>
+          </div>
+          <div class="fc-arrow">→</div>
+        </div>
+
+        <div class="featured-card" onclick="showCourse('python')">
+          <div class="fc-icon">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" />
+          </div>
+          <div class="fc-body">
+            <h3>Python</h3>
+            <p>Clean syntax, powerful libraries, and endless possibilities. Python is the go-to language for data, automation, and modern backends.</p>
+            <div class="fc-meta">
+              <span class="fc-badge beginner">Beginner</span>
+              <span class="fc-lessons">8 modules</span>
+            </div>
+          </div>
+          <div class="fc-arrow">→</div>
+        </div>
+
+        <div class="featured-card featured-card--alt" onclick="showCourse('cpp')">
+          <div class="fc-icon">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" />
+          </div>
+          <div class="fc-body">
+            <h3>C++ Programming</h3>
+            <p>Level up from C into object-oriented mastery. Classes, STL, memory management, and competitive programming — all covered.</p>
+            <div class="fc-meta">
+              <span class="fc-badge intermediate">Intermediate</span>
+              <span class="fc-lessons">7 modules</span>
+            </div>
+          </div>
+          <div class="fc-arrow">→</div>
+        </div>
+
+      </div>
+      <div class="featured-cta">
+        <button class="btn-outline" onclick="showPage('courses')">View All Courses</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Algorius -->
+  <section class="why">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// why algorius</span>
+        <h2 class="section-title">Built Different</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h4>Hands-on Learning</h4>
+          <p>Every lesson includes real exercises. No passive watching — you write code from day one.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎯</div>
+          <h4>Structured Paths</h4>
+          <p>Courses are carefully sequenced so each concept builds on the last. No confusion.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💻</div>
+          <h4>In-Browser Coding</h4>
+          <p>Write, run, and submit code directly in your browser. Zero setup required.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🚀</div>
+          <h4>Free to Start</h4>
+          <p>Access core courses for free. Upgrade only when you're ready to go deeper.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">⟨/⟩</span>
+          <span class="logo-text">algorius</span>
+        </div>
+        <p class="footer-copy">© 2025 Algorius. No Fluff, Just Code.</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ===== PAGE: AUTH ===== -->
+<div id="page-auth" class="page">
+  <div class="auth-wrapper">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <span class="logo-icon">⟨/⟩</span>
+        <span class="logo-text">algorius</span>
+      </div>
+      <h2 class="auth-tagline">Start coding.<br/>Build things.<br/><span class="accent-green">Ship something.</span></h2>
+      <div class="auth-code-block">
+        <pre><span class="code-kw">int</span> <span class="code-fn">main</span>() {
+  <span class="code-kw">while</span> (learning) {
+    <span class="code-fn">grow</span>();
+    <span class="code-fn">build</span>();
+    <span class="code-fn">repeat</span>();
+  }
+  <span class="code-kw">return</span> <span class="code-num">success</span>;
+}</pre>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+        <button class="auth-tab" id="tab-login" onclick="switchTab('login')">Login</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="form-signup" class="auth-form active">
+        <h3>Create your account</h3>
+        <p class="form-sub">Join thousands of learners already on Algorius</p>
+        <div class="input-group">
+          <label for="su-username">Username</label>
+          <input id="su-username" type="text" placeholder="your_username" />
+          <span class="field-error" id="err-su-username"></span>
+        </div>
+        <div class="input-group">
+          <label for="su-password">Password</label>
+          <input id="su-password" type="password" placeholder="••••••••" />
+          <span class="field-error" id="err-su-password"></span>
+        </div>
+        <div class="input-group">
+          <label for="su-confirm">Confirm Password</label>
+          <input id="su-confirm" type="password" placeholder="••••••••" />
+          <span class="field-error" id="err-su-confirm"></span>
+        </div>
+        <div class="input-group">
+          <label for="su-email">Email</label>
+          <input id="su-email" type="email" placeholder="you@example.com" />
+          <span class="field-error" id="err-su-email"></span>
+        </div>
+        <label class="checkbox-label">
+          <input id="su-agree" type="checkbox" />
+          <span>I agree to <a href="#">Algorius' Terms</a> and <a href="#">Privacy Policy</a></span>
+        </label>
+        <span class="field-error" id="err-su-agree"></span>
+        <button class="btn-form-primary" onclick="validateSignup()">REGISTER</button>
+        <p class="form-switch">Already have an account? <a onclick="switchTab('login')">Login here</a></p>
+      </div>
+
+      <!-- Login Form -->
+      <div id="form-login" class="auth-form">
+        <h3>Welcome back</h3>
+        <p class="form-sub">Continue your learning journey</p>
+        <div class="input-group">
+          <label for="li-identifier">Username or Email</label>
+          <input id="li-identifier" type="text" placeholder="you@example.com" />
+          <span class="field-error" id="err-li-identifier"></span>
+        </div>
+        <div class="input-group">
+          <label for="li-password">Password</label>
+          <input id="li-password" type="password" placeholder="••••••••" />
+          <span class="field-error" id="err-li-password"></span>
+        </div>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+        <button class="btn-form-primary" onclick="validateLogin()">LOGIN</button>
+        <p class="form-switch">Don't have an account? <a onclick="switchTab('signup')">Sign up free</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: COURSES ===== -->
+<div id="page-courses" class="page">
+  <div class="container">
+    <div class="courses-hero">
+      <div class="breadcrumb">
+        <span class="bc-link" onclick="showPage('home')">Home</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-current">All Courses</span>
+      </div>
+      <span class="section-tag">// all courses</span>
+      <h2 class="section-title">All Courses</h2>
+      <p class="section-sub">Pick your language. Start your journey.</p>
+    </div>
+    <div class="courses-grid">
+
+      <div class="course-card" onclick="showCourse('c')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C" class="cc-icon" />
+          <span class="cc-badge free">Free</span>
+        </div>
+        <h4>C Programming</h4>
+        <p>The foundation of software engineering.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">6 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="showCourse('cpp')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" class="cc-icon" />
+          <span class="cc-badge premium">Premium</span>
+        </div>
+        <h4>C++ Programming</h4>
+        <p>Object-oriented mastery and performance.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">7 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="showCourse('python')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="cc-icon" />
+          <span class="cc-badge free">Free</span>
+        </div>
+        <h4>Python</h4>
+        <p>Versatile, readable, and powerful.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">8 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="showCourse('html')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" class="cc-icon" />
+          <span class="cc-badge free">Free</span>
+        </div>
+        <h4>HTML</h4>
+        <p>The building block of every website.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">5 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="showCourse('js')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS" class="cc-icon" />
+          <span class="cc-badge premium">Premium</span>
+        </div>
+        <h4>JavaScript</h4>
+        <p>Make the web interactive and alive.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">9 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="showCourse('sql')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" class="cc-icon" />
+          <span class="cc-badge premium">Premium</span>
+        </div>
+        <h4>SQL</h4>
+        <p>Query, manage, and master databases.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">6 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="showCourse('css')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" class="cc-icon" />
+          <span class="cc-badge free">Free</span>
+        </div>
+        <h4>CSS</h4>
+        <p>Style the web with color, layout, and animation.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">7 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+      <div class="course-card" onclick="showCourse('java')">
+        <div class="cc-top">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="cc-icon" />
+          <span class="cc-badge premium">Premium</span>
+        </div>
+        <h4>Java</h4>
+        <p>Robust, cross-platform object-oriented programming.</p>
+        <div class="cc-footer">
+          <span class="cc-modules">8 modules</span>
+          <span class="cc-start">Start →</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pricing CTA -->
+    <div class="pricing-banner">
+      <div class="pb-text">
+        <span class="pb-tag">🔒 Premium Content</span>
+        <h3>Unlock Everything with Algorius Premium</h3>
+        <p>Rp. 50,000/month — unlimited access to all courses, projects, and coding challenges.</p>
+      </div>
+      <button class="btn-primary" onclick="showPage('pricing')">View Pricing →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PRICING ===== -->
+<div id="page-pricing" class="page">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:3rem;">
+      <span class="section-tag">// pricing</span>
+      <h2 class="section-title">Our Pricing Plans</h2>
+      <p class="section-sub">Choose a plan that works for you.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pc-header">
+          <span class="pc-plan">Free Plan</span>
+          <div class="pc-price">
+            <span class="pc-currency">Rp.</span>
+            <span class="pc-amount">0</span>
+            <span class="pc-per">,–</span>
+          </div>
+        </div>
+        <ul class="pc-features">
+          <li><span class="check">✓</span> Access basic coding courses</li>
+          <li><span class="check">✓</span> Perfect for beginners starting out</li>
+          <li><span class="check">✓</span> Learn coding basics at no cost</li>
+          <li><span class="check">✓</span> Basic access to courses, quizzes and practice</li>
+        </ul>
+        <button class="btn-outline" onclick="showPage('auth')">Try Algorius for Free</button>
+      </div>
+
+      <div class="pricing-card pricing-card--featured">
+        <div class="pc-popular">Most Popular</div>
+        <div class="pc-header">
+          <span class="pc-plan">Premium Plan</span>
+          <div class="pc-price">
+            <span class="pc-currency">Rp.</span>
+            <span class="pc-amount">50,000</span>
+            <span class="pc-per">,–/mo</span>
+          </div>
+        </div>
+        <ul class="pc-features">
+          <li><span class="check">✓</span> Unlimited access to all courses</li>
+          <li><span class="check">✓</span> Advanced coding projects and challenges</li>
+          <li><span class="check">✓</span> Full access to quizzes and coding challenges</li>
+          <li><span class="check">✓</span> Exclusive premium content</li>
+          <li><span class="check">✓</span> Priority support</li>
+        </ul>
+        <button class="btn-hero-primary" onclick="showPage('payment')">Get Algorius Pro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PAYMENT ===== -->
+<div id="page-payment" class="page">
+  <div class="payment-wrapper">
+    <div class="payment-card">
+      <h2 class="payment-title">Complete Payment</h2>
+      <div class="payment-summary">
+        <div class="ps-row">
+          <span>Premium Plan</span>
+          <span>Rp. 50,000,–</span>
+        </div>
+        <div class="ps-row">
+          <span>Tax (3%)</span>
+          <span>Rp. 1,500,–</span>
+        </div>
+        <div class="ps-divider"></div>
+        <div class="ps-row ps-total">
+          <span>Total</span>
+          <span>Rp. 51,500,–</span>
+        </div>
+      </div>
+
+      <div class="payment-methods">
+        <p class="pm-label">Payment Method:</p>
+        <div class="pm-grid">
+          <button class="pm-btn active" data-method="dana">
+            <span class="pm-emoji">💳</span>
+            <span>DANA</span>
+          </button>
+          <button class="pm-btn" data-method="shopeepay">
+            <span class="pm-emoji">🛍️</span>
+            <span>ShopeePay</span>
+          </button>
+          <button class="pm-btn" data-method="ovo">
+            <span class="pm-emoji">💜</span>
+            <span>OVO</span>
+          </button>
+          <button class="pm-btn" data-method="qris">
+            <span class="pm-emoji">📱</span>
+            <span>QRIS</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-form-primary" onclick="showPaymentSuccess()">PAY NOW — Rp. 51,500</button>
+      <button class="btn-ghost-small" onclick="showPage('pricing')" style="margin-top:.5rem;">← Back to Pricing</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: COURSE DETAIL ===== -->
+<div id="page-course-detail" class="page">
+  <div class="container">
+    <button class="back-btn" onclick="showPage('courses')">← Back to Courses</button>
+    <div class="cd-hero">
+      <div class="cd-icon" id="cd-icon"></div>
+      <div class="cd-info">
+        <span class="section-tag" id="cd-tag">//course</span>
+        <h2 id="cd-title">Course Title</h2>
+        <p id="cd-desc">Course description here.</p>
+        <div class="cd-actions">
+          <button class="btn-hero-primary" id="cd-enroll-btn" onclick="showLesson()">Start Learning →</button>
+          <div class="cd-stats">
+            <span id="cd-modules-count">6 modules</span>
+            <span>•</span>
+            <span id="cd-level">Beginner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cd-curriculum">
+      <h3>Curriculum</h3>
+      <div class="curriculum-list" id="curriculum-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: LESSON ===== -->
+<div id="page-lesson" class="page">
+  <div class="lesson-layout">
+    <!-- Sidebar -->
+    <div class="lesson-sidebar">
+      <div class="ls-header">
+        <span class="ls-lang" id="ls-lang">C</span>
+        <span class="ls-module" id="ls-module">Introduction To C</span>
+      </div>
+      <div class="ls-nav" id="ls-nav">
+        <button class="ls-item active" onclick="switchLesson('video1', this)">Video 1</button>
+        <button class="ls-item" onclick="switchLesson('video2', this)">Video 2</button>
+        <button class="ls-item" onclick="switchLesson('exercise', this)">Exercise</button>
+      </div>
+      <button class="ls-leave" onclick="showPage('courses')">Leave Course</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lesson-main">
+
+      <!-- Video 1 -->
+      <div id="lesson-video1" class="lesson-content active">
+        <h2 class="lc-title">Video 1</h2>
+        <div class="video-container">
+          <div class="video-player">
+            <div class="vp-code-bg">
+              <div class="vp-line"><span class="code-kw">#include</span><span class="code-str">&lt;stdio.h&gt;</span></div>
+              <div class="vp-line"></div>
+              <div class="vp-line"><span class="code-kw">int</span> <span class="code-fn">main</span>() {</div>
+              <div class="vp-line vp-indent"><span class="code-kw">int</span> a=<span class="code-num">6</span>, b=<span class="code-num">9</span>;</div>
+              <div class="vp-line vp-indent"><span class="code-kw">if</span>(a==b)</div>
+              <div class="vp-line vp-indent2"><span class="code-fn">printf</span>(<span class="code-str">"A and B are same"</span>);</div>
+              <div class="vp-line vp-indent vp-hl"><span class="code-kw">else</span></div>
+              <div class="vp-line vp-indent2 vp-hl2"><span class="code-fn">printf</span>(<span class="code-str">"A and B are not same"</span>);</div>
+            </div>
+            <div class="vp-overlay">
+              <button class="vp-play" id="play-btn1" onclick="togglePlay(1)">▶</button>
+            </div>
+            <div class="vp-bar">
+              <button class="vp-ctrl" onclick="togglePlay(1)">⏸</button>
+              <div class="vp-progress"><div class="vp-fill" style="width:0%"></div></div>
+              <span class="vp-time">0:00 / 10:35</span>
+            </div>
+            <div class="vp-credit">Credit: AmanBytes</div>
+          </div>
+        </div>
+        <div class="lc-actions">
+          <button class="btn-nav-next" onclick="switchLesson('video2', null)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Video 2 -->
+      <div id="lesson-video2" class="lesson-content">
+        <h2 class="lc-title">Video 2</h2>
+        <div class="video-container">
+          <div class="video-player">
+            <div class="vp-code-bg">
+              <div class="vp-line"><span class="code-kw">#include</span><span class="code-str">&lt;stdio.h&gt;</span></div>
+              <div class="vp-line"></div>
+              <div class="vp-line"><span class="code-kw">int</span> <span class="code-fn">addition</span>(<span class="code-kw">int</span> a, <span class="code-kw">int</span> b) {</div>
+              <div class="vp-line vp-indent"><span class="code-kw">int</span> sum = a+b;</div>
+              <div class="vp-line vp-indent"><span class="code-kw">return</span> sum;</div>
+              <div class="vp-line">}</div>
+              <div class="vp-line"></div>
+              <div class="vp-line"><span class="code-kw">int</span> <span class="code-fn">main</span>() {</div>
+              <div class="vp-line vp-indent"><span class="code-kw">int</span> a=<span class="code-num">2</span>, c=<span class="code-num">3</span>;</div>
+              <div class="vp-line vp-indent vp-hl2"><span class="code-kw">int</span> add;</div>
+            </div>
+            <div class="vp-overlay">
+              <button class="vp-play" id="play-btn2" onclick="togglePlay(2)">▶</button>
+            </div>
+            <div class="vp-bar">
+              <button class="vp-ctrl" onclick="togglePlay(2)">⏸</button>
+              <div class="vp-progress"><div class="vp-fill" style="width:60%"></div></div>
+              <span class="vp-time">6:05 / 10:35</span>
+            </div>
+            <div class="vp-credit">Credit: AmanBytes</div>
+          </div>
+        </div>
+        <div class="lc-actions">
+          <button class="btn-nav-next" onclick="switchLesson('exercise', null)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Exercise -->
+      <div id="lesson-exercise" class="lesson-content">
+        <h2 class="lc-title">Exercise</h2>
+        <div class="exercise-layout">
+          <div class="ex-instructions">
+            <h3>Display Welcome Message</h3>
+            <ul>
+              <li>In this example, we're introducing a basic <strong>C program</strong> that displays a simple welcome message on the screen.</li>
+              <li>Don't worry about understanding every part of the syntax just yet. What's important is to notice that we are using the <code>printf</code> function to print text in C.</li>
+              <li>Go ahead and try running the code to check if it compiles and executes correctly. In the upcoming sections, we'll break down each part of the code, explain how C processes it, and walk through what happens during compilation and execution.</li>
+            </ul>
+          </div>
+          <div class="ex-editor">
+            <div class="editor-header">
+              <span class="editor-lang">main.c</span>
+              <div class="editor-dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="editor-body" contenteditable="true" spellcheck="false" id="code-editor">
+<span class="code-kw">#include</span> <span class="code-str">&lt;stdio.h&gt;</span>  <span class="code-comment">// Include the standard input-output library</span>
+
+<span class="code-comment">// Main function with an explicit return type</span>
+<span class="code-kw">int</span> <span class="code-fn">main</span>() {
+    <span class="code-fn">printf</span>(<span class="code-str">"Welcome to C programming!"</span>);  <span class="code-comment">// Print a welcome message</span>
+    <span class="code-kw">return</span> <span class="code-num">0</span>;
+}</div>
+            <div class="editor-output" id="editor-output" style="display:none">
+              <div class="eo-header">Output</div>
+              <div class="eo-content" id="eo-content"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ex-actions">
+          <button class="btn-run" onclick="runCode()">▶ Run</button>
+          <button class="btn-submit" onclick="submitCode()">Submit</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
